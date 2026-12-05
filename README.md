@@ -62,6 +62,17 @@ Change the router settings, then run again and compare:
 
 To use the agent skill, copy or link `skills/wifi-diag` into the skills folder of your agent. The skill runs `python3 wifi_diag.py` from this folder.
 
+## Compared with other tools
+
+| Tool | Platforms | Test server | Wi-Fi retries and channel scan | Double NAT and DNS checks |
+| --- | --- | --- | --- | --- |
+| **wifi-diag** | Linux, macOS | Cloudflare | Linux only | Yes |
+| [Speedtest CLI](https://www.speedtest.net/apps/cli) | Windows, macOS, Linux, FreeBSD | Ookla server network | No | No |
+| [networkQuality](https://support.apple.com/en-us/101942) | macOS 12+ | Apple, or your own | No | No |
+| [iperf3](https://github.com/esnet/iperf) | Linux, macOS, FreeBSD | Your own (required) | No | No |
+
+Use wifi-diag to find why Wi-Fi is slow and to prove each fix. Use Speedtest CLI on Windows. Use iperf3 to measure only your LAN, with a server that you control.
+
 ## Configure
 
 ```sh
@@ -97,11 +108,14 @@ On Linux, the report also records `net.ipv4.tcp_ecn` and `net.core.default_qdisc
 
 </details>
 
-## Security
+<details>
+<summary><b>Security</b></summary>
 
 - A report has SSIDs, BSSIDs and IP addresses of your network and of nearby networks. Do not share it in public.
 - A run sends traffic to `1.1.1.1`, `8.8.8.8` and `speed.cloudflare.com`. The load test can move up to 300 MB for each interface.
 - It does not change network settings.
+
+</details>
 
 ## Develop
 
