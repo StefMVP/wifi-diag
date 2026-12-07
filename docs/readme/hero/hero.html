@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>wifi-diag hero</title>
+<link rel="stylesheet" href="hero.css">
+<style>
+  :root { --accent: #0b7a8c; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #45c3d3; } }
+  .diff { left: 48px; top: 64px; width: 600px; }
+  .diff table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .diff th { text-align: right; font-weight: 500; color: var(--ink-3); font-size: 12px; padding: 12px 18px 6px; }
+  .diff th:first-child { text-align: left; }
+  .diff td { padding: 11px 18px; border-top: 1px solid var(--rule); text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .diff td:first-child { text-align: left; color: var(--ink); }
+  .diff td code { font-family: var(--mono); font-size: 13px; color: var(--ink-3); margin-right: 6px; }
+  .diff td.after { color: var(--ink); font-weight: 600; }
+  .diff tr.win td { background: color-mix(in oklab, var(--accent) 7%, transparent); }
+  .diff tr.win td.chg { color: var(--accent); font-weight: 650; }
+  .diff td.chg { color: var(--ok); }
+  .run { left: 96px; top: 372px; width: 600px; }
+  .run .mono { padding: 12px 18px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <section class="copy">
+    <div class="mark"><i>w</i>wifi-diag</div>
+    <h1>Prove each Wi-Fi fix with numbers.</h1>
+    <p class="sub">One Python file tests the Wi-Fi link, latency, DNS and load, one stage at a time.</p>
+    <div class="proof">
+      <div><b>4</b><span>stages in sequence</span></div>
+      <div><b>1</b><span>Python file</span></div>
+      <div><b>0</b><span>dependencies</span></div>
+    </div>
+  </section>
+
+  <div class="stage">
+    <div class="card run">
+      <header><b>wifi_diag.py run --out after.json</b></header>
+      <pre class="mono"><span class="acc">[3/4]</span> Measuring uncached DNS latency...
+<span class="acc">[4/4]</span> Measuring throughput and bufferbloat under load (sequential)...
+<span class="ok">Saved report to after.json</span></pre>
+    </div>
+
+    <div class="card diff">
+      <header><b>wifi_diag.py diff baseline.json after.json</b><span class="end">wlan0</span></header>
+      <table>
+        <tr><th>Metric</th><th>Before</th><th>After</th><th>Change</th></tr>
+        <tr class="win"><td><code>wlan0</code>Downlink</td><td>84.6 Mbps</td><td class="after">612.4 Mbps</td><td class="chg">+624% (7.2x)</td></tr>
+        <tr class="win"><td><code>wlan0</code>Uplink</td><td>61.2 Mbps</td><td class="after">488.9 Mbps</td><td class="chg">+699% (8.0x)</td></tr>
+        <tr><td><code>wlan0</code>UL Bufferbloat</td><td>+48.7 ms</td><td class="after">+7.4 ms</td><td class="chg">-85%</td></tr>
+        <tr><td><code>wlan0</code>Idle GW Ping</td><td>9.8 ms</td><td class="after">2.1 ms</td><td class="chg">-79%</td></tr>
+        <tr><td>Router DNS (uncached)</td><td>41.0 ms</td><td class="after">9.0 ms</td><td class="chg">-78%</td></tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,18 +1,11 @@
-<p align="center">
-  <img src="docs/readme/banner.png" alt="wifi-diag: find what slows your Wi-Fi" width="100%">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="wifi_diag.py diff shows wlan0 downlink up from 84.6 to 612.4 Mbps and uplink up 8.0x after router fixes, above the run log of the four stages">
+</picture>
 
-<p align="center">
-  <b>Measure your Wi-Fi and home network one stage at a time, then prove each fix.</b><br>
-  A Python CLI and an agent skill for Linux and macOS. Wired Ethernet stays connected.
-</p>
+# wifi-diag
 
-<p align="center">
-  <img src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square" alt="MIT license">
-  <img src="https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS-8b949e?style=flat-square" alt="Linux and macOS">
-  <img src="https://img.shields.io/badge/dependencies-none-58a6ff?style=flat-square" alt="No Python dependencies">
-</p>
+Measure your Wi-Fi and home network one stage at a time, then prove each fix. A Python CLI and agent skill for Linux and macOS.
 
 <p align="center">
   <img src="docs/readme/demo.webp" width="760" alt="A baseline run, a second run after router fixes, and the Before vs. After table">
@@ -46,7 +39,7 @@
 
 ## Quick start
 
-You need Python 3.10+, `ping` and `curl`. On Linux, you also need `ip` and `iw`. `nmcli` adds the scan of nearby networks.
+You need Linux or macOS, Python 3.10 or later, `ping` and `curl`. There are no third-party Python packages. On Linux, you also need `ip` and `iw`. `nmcli` adds the scan of nearby networks.
 
 ```sh
 git clone https://github.com/StefMVP/wifi-diag.git && cd wifi-diag
