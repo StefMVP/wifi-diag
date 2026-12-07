@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
-  <img src="docs/readme/banner-light.webp" width="100%" alt="wifi_diag.py diff shows wlan0 downlink up from 84.6 to 612.4 Mbps and uplink up 8.0x after router fixes, above the run log of the four stages">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="wlan0 downlink before and after router fixes: 84.6 Mbps to 612.4 Mbps, 7.2x, with TX retries, Double NAT, upload bufferbloat and router DNS">
 </picture>
 
 # wifi-diag
@@ -20,22 +20,10 @@ Measure your Wi-Fi and home network one stage at a time, then prove each fix. A 
 - **One file.** A single Python script with no third-party packages.
 - **Agent skill.** The skill tells an agent how to read the report and rank router fixes.
 
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/run-dark.png"><img src="docs/readme/run-light.png" alt="A run that shows the four stages and saves a JSON report"></picture>
-      <br><b>Run</b><br><sub>Four stages, one report</sub>
-    </td>
-    <td align="center" width="33%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/report-dark.png"><img src="docs/readme/report-light.png" alt="Report fields for the Wi-Fi link, retries, Double NAT, channels and throughput"></picture>
-      <br><b>Report</b><br><sub>JSON for scripts and agents</sub>
-    </td>
-    <td align="center" width="33%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/diff-dark.png"><img src="docs/readme/diff-light.png" alt="A Before vs. After table with throughput, bufferbloat, ping and DNS"></picture>
-      <br><b>Diff</b><br><sub>Before and after fixes</sub>
-    </td>
-  </tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/stages-dark.webp">
+  <img src="docs/readme/stages-light.webp" width="100%" alt="The four stages run one after the other: Wi-Fi link and RF, idle ping and route, uncached DNS, then load. A ping to 1.1.1.1 runs only during the load stage and gives bloat_ms and RPM.">
+</picture>
 
 ## Quick start
 
@@ -51,6 +39,15 @@ Change the router settings, then run again and compare:
 ```sh
 ./wifi_diag.py run --out after.json
 ./wifi_diag.py diff baseline.json after.json
+```
+
+```text
+| Metric | Before | After | Change |
+|---|---:|---:|---:|
+| `wlan0` Downlink | 84.6 Mbps | 612.4 Mbps | **+624% (7.2x)** |
+| `wlan0` Uplink | 61.2 Mbps | 488.9 Mbps | **+699% (8.0x)** |
+| `wlan0` UL Bufferbloat | +48.7 ms | +7.4 ms | -85% |
+| Router DNS (uncached) | 41.0 ms | 9.0 ms | -78% |
 ```
 
 To use the agent skill, copy or link `skills/wifi-diag` into the skills folder of your agent. The skill runs `python3 wifi_diag.py` from this folder.
@@ -114,7 +111,7 @@ On Linux, the report also records `net.ipv4.tcp_ecn` and `net.core.default_qdisc
 
 ```sh
 python3 -m unittest discover tests
-uv run --with playwright scripts/readme_media.py   # README media from sample data (needs Chromium, jq, ImageMagick, ffmpeg)
+uv run --with playwright scripts/readme_media.py   # README demo animation from sample data (needs Chromium, jq, ImageMagick, ffmpeg)
 ```
 
 ## License

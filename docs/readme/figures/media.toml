@@ -1,0 +1,10 @@
+out_dir = ".."
+
+[[shots]]
+name = "stages"
+url = "stages.html"
+width = 1200
+height = 256
+themes = ["light", "dark"]
+formats = ["webp"]
+wait_ms = 300

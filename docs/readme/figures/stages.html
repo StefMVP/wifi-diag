@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>wifi-diag stages</title>
+<link rel="stylesheet" href="../hero/hero.css">
+<style>
+  :root { --accent: #4d7c0f; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #9bc45a; } }
+  html, body { width: 1200px; height: 256px; }
+  body { font-feature-settings: "cv11", "ss01"; }
+  .st { position: absolute; top: 40px; height: 138px; padding: 18px 20px; }
+  .st .n { font-family: var(--mono); font-size: 14px; color: var(--ink-3); }
+  .st .t { margin-top: 8px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+  .st .m { margin-top: 10px; font-family: var(--mono); font-size: 15px; color: var(--ink-3); line-height: 1.5; }
+  .st.q { opacity: 0.9; }
+  .st.load { box-shadow: 0 0 0 2px var(--accent), 0 22px 44px -16px color-mix(in oklab, var(--accent) 45%, transparent); }
+  .st.load .n { color: var(--accent); }
+  .dirs { display: flex; gap: 10px; margin-top: 12px; }
+  .dirs div { flex: 1; height: 34px; border-radius: 6px; display: flex; align-items: center; padding: 0 10px; font-family: var(--mono); font-size: 15px; color: var(--ink); background: color-mix(in oklab, var(--accent) 16%, transparent); }
+  .ping { position: absolute; left: 790px; width: 370px; top: 196px; height: 36px; border-radius: 6px; border: 1.5px dashed var(--accent); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-family: var(--mono); font-size: 15px; color: var(--ink-2); }
+  .ping b { color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="card st q" style="left:40px;width:230px">
+    <div class="n">1/4</div>
+    <div class="t">Wi-Fi link and RF</div>
+    <div class="m">iw link, retries<br>nmcli scan</div>
+  </div>
+  <div class="card st q" style="left:286px;width:230px">
+    <div class="n">2/4</div>
+    <div class="t">Idle ping and route</div>
+    <div class="m">gateway, 1.1.1.1<br>5-hop route</div>
+  </div>
+  <div class="card st q" style="left:532px;width:230px">
+    <div class="n">3/4</div>
+    <div class="t">Uncached DNS</div>
+    <div class="m">5 random names<br>4 resolvers</div>
+  </div>
+  <div class="card st load" style="left:790px;width:370px">
+    <div class="n">4/4</div>
+    <div class="t">Load and bufferbloat</div>
+    <div class="dirs"><div>download &times;4</div><div>upload &times;4</div></div>
+  </div>
+  <div class="ping"><span>ping 1.1.1.1</span><span><b>bloat_ms</b> &middot; rpm</span></div>
+</body>
+</html>

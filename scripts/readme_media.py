@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the README media in docs/readme/ from sample data.
+"""Make the README demo animation (docs/readme/demo.webp) from sample data.
 
 The real wifi_diag code runs against fake command output (made-up SSIDs,
 documentation IPs and MACs), so no real network data goes into the images.
@@ -278,32 +278,6 @@ pre{{margin:0;padding:18px 20px 22px;font:14px/1.55 {FONT};color:{t['fg']};white
 <pre>{''.join(body)}</pre></div></body></html>"""
 
 
-def banner_html(shot_uri: str) -> str:
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
-html,body{{margin:0;width:1280px;height:560px;background:transparent;}}
-.b{{position:relative;width:1280px;height:560px;border-radius:24px;overflow:hidden;
-  background:radial-gradient(900px 500px at 100% 0%,rgba(63,185,80,.18),transparent 60%),
-  radial-gradient(700px 400px at 0% 100%,rgba(88,166,255,.14),transparent 60%),#0d1117;
-  font-family:Inter,system-ui,sans-serif;color:#e6edf3;}}
-.grid{{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px;}}
-.l{{position:absolute;left:84px;top:130px;width:520px;}}
-.name{{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:600;color:#c9d1d9}}
-.icon{{width:52px;height:52px;border-radius:12px;background:#161b22;border:1px solid #30363d;display:flex;
-  align-items:center;justify-content:center}}
-h1{{margin:34px 0 0;font-size:64px;line-height:1.02;letter-spacing:-2px;font-weight:800}}
-h1 span{{color:#3fb950}}
-p{{margin:26px 0 0;font-size:23px;line-height:1.45;color:#8b949e}}
-.shot{{position:absolute;right:-40px;top:86px;width:660px;}}
-</style></head><body><div class="b"><div class="grid"></div>
-<div class="l"><div class="name"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"
- stroke="#3fb950" stroke-width="2.2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5 12a10 10 0 0 1 14 0"/>
-<path d="M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2" fill="#3fb950"/></svg></div>wifi-diag</div>
-<h1>Find what slows<br><span>your Wi-Fi.</span></h1>
-<p>Measure the link, fix the router, then prove the change. Linux and macOS.</p></div>
-<img class="shot" src="{shot_uri}"></div></body></html>"""
-
-
 def main() -> int:
     from playwright.sync_api import sync_playwright
 
@@ -314,28 +288,10 @@ def main() -> int:
         cwd = os.getcwd()
         sessions = sample_sessions(tmp)
         os.chdir(cwd)
-        widths = {"run": 760, "report": 760, "diff": 760}
 
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=chromium, headless=True)
             page = browser.new_page(viewport={"width": 900, "height": 600}, device_scale_factor=2)
-
-            def shoot(markup: str, out: Path) -> None:
-                page.set_content(markup)
-                page.locator("#win").screenshot(path=str(out), omit_background=True)
-
-            for name, blocks in sessions.items():
-                for theme in THEMES:
-                    shoot(terminal_html(blocks, theme, widths[name]), OUT / f"{name}-{theme}.png")
-
-            # Banner: dark diff capture next to the claim.
-            import base64
-
-            uri = "data:image/png;base64," + base64.b64encode((OUT / "diff-dark.png").read_bytes()).decode()
-            page.set_viewport_size({"width": 1280, "height": 560})
-            page.set_content(banner_html(uri))
-            page.wait_for_load_state("load")
-            page.screenshot(path=str(OUT / "banner.png"), omit_background=True)
 
             # Demo: type the run command, show each stage, then the diff. 20 fps.
             page.set_viewport_size({"width": 900, "height": 600})
@@ -385,9 +341,8 @@ def main() -> int:
              str(OUT / "demo.webp")],
             check=True,
         )
-    for f in sorted(OUT.iterdir()):
-        subprocess.run(["magick", "mogrify", "-strip", str(f)], check=True) if f.suffix == ".png" else None
-        print(f"{f.relative_to(ROOT)}  {f.stat().st_size // 1024} KB")
+    demo = OUT / "demo.webp"
+    print(f"{demo.relative_to(ROOT)}  {demo.stat().st_size // 1024} KB")
     return 0
 
 
