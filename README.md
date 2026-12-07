@@ -7,10 +7,6 @@
 
 Measure your Wi-Fi and home network one stage at a time, then prove each fix. A Python CLI and agent skill for Linux and macOS.
 
-<p align="center">
-  <img src="docs/readme/demo.webp" width="760" alt="A baseline run, a second run after router fixes, and the Before vs. After table">
-</p>
-
 ## Why
 
 - **Clean numbers.** The stages run one after the other. Idle latency is never measured under load.
@@ -111,7 +107,6 @@ On Linux, the report also records `net.ipv4.tcp_ecn` and `net.core.default_qdisc
 
 ```sh
 python3 -m unittest discover tests
-uv run --with playwright scripts/readme_media.py   # README demo animation from sample data (needs Chromium, jq, ImageMagick, ffmpeg)
 ```
 
 ## License
